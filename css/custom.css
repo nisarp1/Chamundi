@@ -1,0 +1,625 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600;700;800&display=swap');
+
+:root {
+    --primary-color: #F44336;
+    /* Red - Primary Brand Color */
+    --secondary-color: #FDD835;
+    /* Yellow - Secondary Brand Color */
+    --accent-color: #F44336;
+    /* Red Accent */
+    --accent-yellow: #FDD835;
+    /* Yellow Variant for backgrounds */
+    --bg-off-white: #FAFAFA;
+    --text-dark: #333333;
+    --text-light: #666666;
+}
+
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--bg-off-white) !important;
+    color: var(--text-dark);
+}
+
+.kn-text {
+    font-family: 'Noto Sans Kannada', sans-serif;
+}
+
+/* Utilities */
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.text-secondary {
+    color: var(--secondary-color) !important;
+}
+
+.bg-secondary {
+    background-color: var(--secondary-color) !important;
+}
+
+.text-accent {
+    color: var(--accent-color) !important;
+}
+
+.bg-accent {
+    background-color: var(--accent-color) !important;
+}
+
+.bg-accent-yellow {
+    background-color: var(--accent-yellow) !important;
+}
+
+.btn-accent {
+    background-color: var(--accent-color);
+    color: #fff;
+    border: 1px solid var(--accent-color);
+    font-weight: 600;
+}
+
+.btn-accent:hover {
+    background-color: #D32F2F;
+    color: #fff;
+    border-color: #D32F2F;
+}
+
+/* Top Bar */
+.top-bar {
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+/* Override Bootstrap danger color with our accent color */
+.text-danger {
+    color: var(--accent-color) !important;
+}
+
+.btn-danger {
+    background-color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+}
+
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active {
+    background-color: #D32F2F !important;
+    border-color: #D32F2F !important;
+}
+
+/* Override Bootstrap primary color with our brand red */
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: #D32F2F !important;
+    border-color: #D32F2F !important;
+}
+
+.border-primary {
+    border-color: var(--primary-color) !important;
+}
+
+.top-bar-contact i {
+    margin-right: 5px;
+}
+
+.top-bar-contact span {
+    margin-right: 15px;
+}
+
+.top-bar-date {
+    font-weight: 600;
+}
+
+.ticker-wrap {
+    overflow: hidden;
+    height: 20px;
+    position: relative;
+    flex-grow: 1;
+    margin: 0 15px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.ticker-content {
+    white-space: nowrap;
+    position: absolute;
+    animation: ticker 20s linear infinite;
+    padding-left: 100%;
+}
+
+@keyframes ticker {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Header */
+header nav.navbar {
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.navbar-brand .logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+header a.logo img {
+    max-height: 106px;
+}
+
+.nav-header-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.nav-header-container .col-auto {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.nav-header-container .accordion-menu {
+    padding-left: 20px;
+}
+
+/* Sticky Header - Same spacing as default */
+header.navbar-fixed-top .nav-header-container,
+header.is-sticky .nav-header-container,
+.navbar-scroll-top.navbar-fixed .nav-header-container,
+.navbar-scroll-top .nav-header-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+header.navbar-fixed-top .nav-header-container .col-auto,
+header.is-sticky .nav-header-container .col-auto,
+.navbar-scroll-top.navbar-fixed .nav-header-container .col-auto,
+.navbar-scroll-top .nav-header-container .col-auto {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Ensure sticky header uses full width container */
+header.navbar-fixed-top .container-lg,
+header.is-sticky .container-lg,
+.navbar-scroll-top.navbar-fixed .container-lg,
+.navbar-scroll-top .container-lg {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Force container-fluid behavior for sticky header */
+.navbar-scroll-top.navbar-fixed .container-fluid,
+.navbar-scroll-top .container-fluid,
+header.is-sticky .container-fluid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Break sticky header out of box-layout padding */
+.navbar-scroll-top.navbar-fixed,
+header.navbar-fixed-top,
+header.is-sticky {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Ensure nav element inside sticky header also spans full width */
+.navbar-scroll-top.navbar-fixed nav,
+header.navbar-fixed-top nav,
+header.is-sticky nav {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Hero Slider */
+.hero-slider .carousel-item {
+    height: 600px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* Hide slider navigation arrows */
+.swiper-button-prev,
+.swiper-button-next {
+    display: none !important;
+}
+
+/* Statistics Section - Parallax and Hover Effects */
+.parallax {
+    padding: 100px 0;
+}
+
+.counter-feature-box-1 {
+    transition: all 0.3s ease;
+}
+
+.counter-feature-box-1:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hover-shadow-xl:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.border-radius-10px {
+    border-radius: 10px;
+}
+
+.opacity-8 {
+    opacity: 0.8;
+}
+
+.letter-spacing-1 {
+    letter-spacing: 1px;
+}
+
+/* Vision & Mission Section */
+.feature-box {
+    transition: all 0.3s ease;
+}
+
+.feature-box:hover {
+    transform: translateY(-10px);
+}
+
+.icon-extra-large {
+    font-size: 50px;
+}
+
+.opacity-9 {
+    opacity: 0.9;
+}
+
+.text-large {
+    font-size: 18px;
+    line-height: 26px;
+}
+
+.padding-40px-all {
+    padding: 40px;
+}
+
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 150px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: #f0f0f0;
+    margin-bottom: 2rem;
+}
+
+/* Loan Products Grid */
+.loan-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 30px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    height: 100%;
+}
+
+.loan-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 20px rgba(46, 125, 50, 0.1);
+}
+
+.loan-icon {
+    font-size: 40px;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.loan-title {
+    font-weight: 600;
+    margin-bottom: 0;
+    color: var(--text-dark);
+}
+
+/* About & Chairman */
+.about-box,
+.chairman-box {
+    padding: 40px;
+}
+
+.chairman-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 5px solid var(--bg-off-white);
+}
+
+/* Quick Links Grid */
+.quick-link-card {
+    background-color: #FFEBEE;
+    /* Light Red/Pink */
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    height: 100%;
+}
+
+.quick-link-card:hover {
+    background-color: var(--primary-color);
+    /* Red */
+}
+
+.quick-link-icon {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+
+.quick-link-title {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.quick-link-card:hover .quick-link-icon,
+.quick-link-card:hover .quick-link-title {
+    color: #fff;
+}
+
+/* Announcements Strip */
+.announcement-strip {
+    background-color: #fff4e5;
+    border-top: 1px solid #ffd180;
+    border-bottom: 1px solid #ffd180;
+    padding: 10px 0;
+}
+
+.announcement-label {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 10px;
+}
+
+/* Footer */
+footer {
+    background-color: #1a1a1a;
+    color: #bbb;
+    padding: 60px 0 20px;
+}
+
+footer h6 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+footer ul li {
+    margin-bottom: 10px;
+    display: block;
+}
+
+footer a {
+    color: #bbb;
+}
+
+footer a:hover {
+    color: var(--accent-color);
+}
+
+.footer-badge {
+    background: #fff;
+    padding: 10px;
+    border-radius: 4px;
+    display: inline-block;
+    color: #333;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Vertical Text Utilities */
+.text-rotate-vertical-lr {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-orientation: mixed;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.text-rotate-180 {
+    /* No additional rotation needed if container is rotated, 
+       but if individual items need it: */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    /* Space between icon and text */
+}
+
+/* Separator for vertical layout needs to be horizontal in the rotated context? 
+   If writing mode is vertical, width acts like height. 
+*/
+.separator-line-verticle-extra-small {
+    width: 1px;
+    height: 30px;
+    /* Length of separator */
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    display: inline-block;
+}
+
+/* Gap 7px Utility */
+.gap-7 {
+    gap: 7px !important;
+}
+
+/* WhatsApp Float Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: #FFF;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+    color: #FFF;
+    transform: translateY(-3px);
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.whatsapp-float i {
+    font-size: 20px;
+}
+
+/* Announcement Scroller */
+.announcement-strip {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #ededed;
+    overflow: hidden;
+    padding: 10px 0;
+}
+
+.announcement-label {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 5px 15px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 2px;
+}
+
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ticker-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 30s linear infinite;
+}
+
+@keyframes ticker {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-100%, 0, 0);
+    }
+}
+
+.ticker-content:hover {
+    animation-play-state: paused;
+}
+
+.margin-40px-bottom {
+    margin-bottom: 40px !important;
+}
+
+.text-brand-gradient {
+    background: linear-gradient(135deg, #F44336 0%, #FDD835 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.bg-brand-gradient {
+    background: linear-gradient(135deg, #F44336 0%, #FDD835 100%);
+}
+
+/* Fix navigation menu spacing for medium-large screens (1200px - 1450px) */
+@media (min-width: 1200px) and (max-width: 1450px) {
+
+    header nav.navbar .navbar-nav>li>a,
+    nav.navbar.bootsnav ul.nav>li>a {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+        font-size: 12px !important;
+    }
+
+    /* Hide ATM Locator button to make more room */
+    .btn.margin-20px-right {
+        display: none !important;
+    }
+
+    /* Reduce spacing on dropdown icons */
+    .navbar-nav li.dropdown .fa-angle-down {
+        margin-left: 2px !important;
+    }
+}

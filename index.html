@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Chamundeshwari Temple - Mysuru</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/chamundi.css?v=1773681750">
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar-custom">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="row align-items-center">
+                <div class="col-md-6 d-none d-md-flex align-items-center info-text">
+                    <span class="me-4"><i class="far fa-clock me-2"></i><span id="current-time">00:00:00 AM</span></span>
+                    <span class="me-4"><i class="far fa-calendar-alt me-2"></i><span id="current-date">DD/MM/YYYY</span></span>
+                    
+                    <!-- Language Selector -->
+                    <div class="lang-selector d-flex align-items-center ms-2">
+                        <a href="#" class="lang-link active">English</a>
+                        <span class="lang-divider">|</span>
+                        <a href="#" class="lang-link">ಕನ್ನಡ</a>
+                        <div class="dropdown ms-2">
+                            <button class="lang-more-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                More
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end lang-dropdown-glass">
+                                <li><a class="dropdown-item" href="#">हिन्दी (Hindi)</a></li>
+                                <li><a class="dropdown-item" href="#">తెలుగు (Telugu)</a></li>
+                                <li><a class="dropdown-item" href="#">தமிழ் (Tamil)</a></li>
+                                <li><a class="dropdown-item" href="#">മലയാളം (Malayalam)</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Logo Space placeholder -->
+                <div class="col-md-1 d-none d-lg-block"></div>
+                
+                <div class="col-md-5 col-lg-5 text-md-end text-center">
+                    <a href="#" class="top-badge"><i class="far fa-user-circle"></i> Login</a>
+                    <a href="#" class="top-badge ms-2"><i class="fas fa-om"></i> Book Seva</a>
+                    <a href="#" class="top-badge ms-2"><i class="fas fa-bed"></i> Rooms</a>
+                    <a href="#" class="top-badge ms-2"><i class="fas fa-hand-holding-heart"></i> Donate</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg header-nav">
+        <div class="container-fluid px-4 px-lg-5 position-relative">
+            <!-- Unified Logo Brand -->
+            <a class="navbar-brand py-0" href="index.html">
+                <div class="brand-logo-wrap">
+                    <img src="images/new/logo.svg" alt="Logo">
+                </div>
+                <div class="brand-text-wrap">
+                    <span class="brand-line-1">Sri Chamundeshwari</span>
+                    <span class="brand-line-2">Devi Temple</span>
+                    <span class="brand-line-3">Official Portal</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none focus-none text-danger fs-3" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Culture</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Reach</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Initiatives</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Group of Temples</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Authority</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-wrapper">
+        <div class="video-bg-container">
+            <iframe class="hero-video-iframe" 
+                src="https://www.youtube.com/embed/o7PVVEsDUJc?autoplay=1&mute=1&loop=1&playlist=o7PVVEsDUJc&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&enablejsapi=1" 
+                frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container-fluid px-4 px-lg-5 position-relative" style="z-index: 2;">
+            <div class="row align-items-center justify-content-center">
+                <!-- Hero Content -->
+                <div class="col-xl-10 col-lg-11 text-center">
+                    <div class="d-inline-block bg-white bg-opacity-10 rounded-pill px-4 py-2 border border-light border-opacity-25 mb-4 text-white small fw-bold tracking-wide">
+                        <i class="fas fa-dharmachakra text-warning me-2"></i> MYSURU, KARNATAKA
+                    </div>
+                    
+                    <h1 class="hero-text text-white divine-font">
+                        Divine Blessings of <br>
+                        <span class="text-grad-primary">Goddess Chamundeshwari</span>
+                    </h1>
+                    
+                    <p class="text-white mx-auto mb-5 fs-5 fw-medium" style="max-width: 700px; text-shadow: 0 4px 15px rgba(0,0,0,0.8); letter-spacing: 0.5px; opacity: 0.95; line-height: 1.6;">
+                        Slayer of Mahishasura, protector of the Mysuru Maharajas. <br class="d-none d-md-block"> Experience divine bliss atop the sacred Chamundi Hills.
+                    </p>
+                    
+                    <!-- Primary CTA Buttons -->
+                    <div class="mt-5 mb-5 pb-lg-4 d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#" class="btn-custom liquid-sheen px-5 py-3 fs-6">
+                            <i class="fas fa-calendar-alt me-2"></i> Book Darshan
+                        </a>
+                        <a href="#" class="btn-custom liquid-sheen btn-glass px-5 py-3 fs-6">
+                            <i class="fas fa-street-view me-2"></i> 360° Virtual Tour
+                        </a>
+                    </div>
+                    
+                    <!-- Secondary Info Boxes -->
+                    <div class="d-flex flex-column flex-md-row justify-content-center gap-4 mt-5 pt-5 text-start border-top border-white border-opacity-10" style="max-width: 960px; margin: 40px auto 0;">
+                        <a href="#" class="hero-info-box flex-fill mb-0">
+                            <i class="fas fa-hands-praying"></i>
+                            <div>
+                                <span class="d-block fw-bold text-uppercase fs-6">Daily Seva Offerings</span>
+                                <span class="opacity-75 small">Saree Draping & Special Archana</span>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="hero-info-box flex-fill mb-0">
+                            <i class="fas fa-fire"></i>
+                            <div>
+                                <span class="d-block fw-bold text-uppercase fs-6">Special Agamic Homas</span>
+                                <span class="opacity-75 small">Chandika Homa Online Bookings</span>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="hero-info-box flex-fill mb-0">
+                            <i class="fas fa-bell"></i>
+                            <div>
+                                <span class="d-block fw-bold text-uppercase fs-6">Timings & Darshana</span>
+                                <span class="opacity-75 small">Next Aarti starts at 03:30 PM</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- News Scroller (Floating Glass Box) -->
+    <div class="container-fluid px-4 px-lg-5 news-scroller-wrap">
+        <div class="row justify-content-center">
+            <div class="col-xl-10">
+                <div class="news-scroller">
+                    <span class="news-badge d-none d-md-inline-block">Latest</span>
+                    <marquee behavior="scroll" direction="left" scrollamount="6">
+                        <span class="me-5"><i class="fas fa-certificate text-danger me-2"></i> Online Seva booking is now available through ITMS Karnataka portal.</span>
+                        <span class="me-5"><i class="fas fa-utensils text-danger me-2"></i> Dasoha (Free Meals) available daily at Dasoha Bhavana from 12:30 PM to 2:30 PM.</span>
+                        <span class="me-5"><i class="fas fa-leaf text-success me-2"></i> Chamundi Hills is a strictly declared "No Plastic Zone". Please cooperate to keep the hills clean.</span>
+                    </marquee>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Section -->
+    <section class="section-padding">
+        <div class="orb orb-1"></div>
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <!-- Left Column (Text & Icon Boxes) -->
+                <div class="col-lg-6 position-relative z-index-1 pe-lg-5">
+                    <h5 class="text-grad-primary fw-bold text-uppercase tracking-wide mb-3">The Legend</h5>
+                    <h2 class="divine-font fw-bold mb-4 fs-1">About the Mahabaladri Hill & Devi</h2>
+                    <p class="text-muted mb-5 lh-lg" style="font-size: 1.1rem; text-align: justify;">
+                        Perched atop the legendary Mahabaladri hills stands the sacred Chamundeshwari Temple. The temple features gorgeous Dravidian architecture with a towering 7-tier gopuram. The divine mother, a fierce form of Shakti who vanquished the demon Mahishasura, is resplendently draped in magnificent pure silk sarees daily. Near the temple, the colossal monolithic Nandi, 'Nadikesan', humbly bows in eternal reverence.
+                    </p>
+                    
+                    <div class="icon-box-list">
+                        <div class="icon-box">
+                            <i class="fas fa-mountain"></i>
+                            <div>
+                                <span class="d-block fw-bold text-dark fs-5 mb-1">Altitude & Setting</span>
+                                <span class="text-muted lh-base">Located 3,489 feet above MSL, via 1000 spiritual stone steps built by the Mysuru Maharajas.</span>
+                            </div>
+                        </div>
+                        
+                        <div class="icon-box">
+                            <i class="fas fa-bowl-food"></i>
+                            <div>
+                                <span class="d-block fw-bold text-dark fs-5 mb-1">Dasoha Bhavana (Annadanam)</span>
+                                <span class="text-muted lh-base">Wholesome and free meals blessed by the Goddess served daily for all visiting devotees.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column (Images) -->
+                <div class="col-lg-6">
+                    <div class="about-image-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Chamundeshwari_Temple_entrance.JPG/800px-Chamundeshwari_Temple_entrance.JPG" class="img-fluid w-100 object-fit-cover" style="height: 550px;" alt="Temple Entrance">
+                        <div class="floating-card text-center">
+                            <i class="fas fa-map-marker-alt text-grad-primary fs-2 mb-3"></i>
+                            <h5 class="fw-bold divine-font text-dark mb-2">Heritage Tour</h5>
+                            <p class="text-muted small mb-0">Discover the monolithic Nandi and Mahishasura statue.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pooja Timings (Glass Panel Style) -->
+    <section class="section-padding bg-white">
+        <div class="orb orb-2"></div>
+        <div class="container position-relative z-index-1">
+            <div class="row align-items-center justify-content-between">
+                
+                <!-- Info Column -->
+                <div class="col-lg-5 mb-5 mb-lg-0">
+                    <h5 class="text-grad-primary fw-bold text-uppercase tracking-wide mb-3">Darshana details</h5>
+                    <h2 class="divine-font fw-bold mb-4 fs-1">Sacred Timings</h2>
+                    <p class="text-muted mb-4 lh-lg fs-5">
+                        Experience the powerful vibrating aura of the inner sanctum. Join us daily in our sacred rituals and seek the benevolent grace of the Divine Mother.
+                    </p>
+                    <a href="#" class="btn-custom mt-3 liquid-sheen">
+                        <i class="fas fa-print me-2"></i> Download Schedule
+                    </a>
+                </div>
+
+                <!-- Pooja Panel Column -->
+                <div class="col-lg-6">
+                    <div class="pooja-panel">
+                        <h3 class="divine-font text-center fw-bold mb-4">Today's Schedule</h3>
+                        
+                        <div class="pooja-list">
+                            <div class="pooja-item">
+                                <span><i class="fas fa-sun me-3 fs-5 text-warning"></i> Morning Abhisheka</span>
+                                <span class="pooja-time">06:00 AM - 07:30 AM</span>
+                            </div>
+                            
+                            <div class="pooja-item">
+                                <span><i class="fas fa-eye me-3 fs-5 text-warning"></i> Morning Darshana</span>
+                                <span class="pooja-time">07:30 AM - 02:00 PM</span>
+                            </div>
+                            
+                            <div class="pooja-item">
+                                <span><i class="fas fa-eye me-3 fs-5 text-warning"></i> Evening Darshana</span>
+                                <span class="pooja-time">03:30 PM - 06:00 PM</span>
+                            </div>
+                            
+                            <div class="pooja-item">
+                                <span><i class="fas fa-moon me-3 fs-5 text-warning"></i> Evening Abhisheka</span>
+                                <span class="pooja-time">06:00 PM - 07:30 PM</span>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <span class="badge bg-light text-dark border p-2">
+                                <i class="fas fa-info-circle text-danger me-1"></i> Special Fridays: Abhisheka begins early at 05:00 AM.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Promo & Feature Cards (Design 1 Replication) -->
+    <section class="video-promo-wrap mt-5">
+        <div class="container position-relative z-index-1">
+            <div class="play-btn-large" data-bs-toggle="modal" data-bs-target="#videoModal">
+                <i class="fas fa-play ms-1"></i>
+            </div>
+            <h2 class="divine-font text-white">Experience the Grandeur of <br> Mysuru Dasara 2025</h2>
+            <p class="text-white opacity-75 mx-auto fs-5" style="max-width: 600px;">Watch the magnificent Jamboo Savari and the divine lightings that turn the sacred hills into a heavenly spectacle.</p>
+        </div>
+    </section>
+
+    <div class="container feature-floating-row mb-5">
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card-alt">
+                    <i class="fas fa-mobile-screen-button"></i>
+                    <h4>Online Bookings</h4>
+                    <p>Check available slots, book Sevas, and pay rituals fees instantly via our secure portal.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card-alt">
+                    <i class="fas fa-credit-card"></i>
+                    <h4>E-Hundi</h4>
+                    <p>Offer your sacred contributions to the Goddess digitally from anywhere in the world.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card-alt">
+                    <i class="fas fa-bowl-food"></i>
+                    <h4>Annadanam Fund</h4>
+                    <p>Support the sacred free meal program (Dasoha) and seek the blessings of the Divine Mother.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card-alt">
+                    <i class="fas fa-shield-halved"></i>
+                    <h4>Safe & Secure</h4>
+                    <p>Your transactions and data are protected by advanced multi-layer security systems.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links Grid (Design 2 Replication) -->
+    <section class="quick-links-wrap">
+        <div class="container">
+            <div class="text-center mb-5 pb-3">
+                <h5 class="text-grad-primary fw-bold text-uppercase tracking-wide mb-2">Temple Resources</h5>
+                <h2 class="divine-font fw-bold fs-1">Quick Links</h2>
+                <div class="mx-auto mt-2" style="width: 50px; height: 3px; background: var(--grad-primary); border-radius: 10px;"></div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-content">
+                            <i class="fas fa-clock ql-icon"></i>
+                            <div class="ql-info">
+                                <h5>Pooja Timings</h5>
+                                <span>Daily rituals & Abhisheka</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square ql-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-content">
+                            <i class="fas fa-phone-volume ql-icon"></i>
+                            <div class="ql-info">
+                                <h5>IFSC & Payments</h5>
+                                <span>Donation bank details</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square ql-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-content">
+                            <i class="fas fa-map-location-dot ql-icon"></i>
+                            <div class="ql-info">
+                                <h5>Temple Map</h5>
+                                <span>Locate key spots on the hill</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square ql-arrow"></i>
+                    </a>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-content">
+                            <i class="fas fa-users-viewfinder ql-icon"></i>
+                            <div class="ql-info">
+                                <h5>Board of Trust</h5>
+                                <span>Development Authority team</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square ql-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-content">
+                            <i class="fas fa-file-pdf ql-icon"></i>
+                            <div class="ql-info">
+                                <h5>Download Forms</h5>
+                                <span>Seva and room applications</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square ql-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-content">
+                            <i class="fas fa-chart-line ql-icon"></i>
+                            <div class="ql-info">
+                                <h5>Annual Reports</h5>
+                                <span>Trust activities & stats</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square ql-arrow"></i>
+                    </a>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-content">
+                            <i class="fas fa-mobile-screen ql-icon"></i>
+                            <div class="ql-info">
+                                <h5>Mobile App</h5>
+                                <span>Get the official temple app</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square ql-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-content">
+                            <i class="fas fa-check-to-slot ql-icon"></i>
+                            <div class="ql-info">
+                                <h5>Verify Booking</h5>
+                                <span>Check slot confirmation status</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square ql-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-content">
+                            <i class="fas fa-gavel ql-icon"></i>
+                            <div class="ql-info">
+                                <h5>Tender Notices</h5>
+                                <span>Latest authority updates</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square ql-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chairman Message Section -->
+    <section class="message-section-v2 section-padding">
+        <div class="container">
+            <div class="row g-0 msg-box-wrap mt-0">
+                <!-- Left: Image with Red Overlay -->
+                <div class="col-lg-6">
+                    <div class="box-image-side" style="background-image: url('images/new/bank.jpg');">
+                        <div class="box-red-overlay">
+                            <h3>The Divine Patronage of Mysuru District</h3>
+                            <p>For centuries, the Chamundeshwari Temple has been the spiritual heartbeat of our region. We are committed to maintaining the sacred heritage of Chamundi Hill while ensuring a modern, transparent, and devotee-centric administration for the millions who seek the Mother's grace.</p>
+                            <a href="#" class="btn-yellow-msg">Read More About Us <i class="fas fa-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: High Impact Quote Side -->
+                <div class="col-lg-6">
+                    <div class="msg-content-side">
+                        <div class="quote-icon-v2">“</div>
+                        <h2>Preserving Sanctity, <br>Welcoming the World</h2>
+                        <p class="msg-quote-text">
+                            "Spirituality meets service at Chamundi Hill. Our mission is to transform the pilgrim experience by integrating traditional Vedic values with world-class facilities. We prioritize devotee welfare, environmental sustainability, and the eternal glory of Goddess Chamundeshwari."
+                        </p>
+                        
+                        <div class="chairman-footer-v2">
+                            <div class="chairman-info-v2">
+                                <div class="name">Sri S.R. Patil</div>
+                                <div class="title">Hon'ble Chairman</div>
+                            </div>
+                            <div class="chairman-avatar-v2">
+                                <img src="images/new/chairman.jpg" alt="Chairman">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Officer's Message (CEO) - Redesigned v2 -->
+    <section class="message-section-v2 bg-white pt-0">
+        <div class="container container-custom">
+            <div class="row g-0 msg-box-wrap mt-0" style="flex-direction: row-reverse;">
+                <!-- Left: Image side (now on right because of row-reverse) -->
+                <div class="col-lg-6">
+                    <div class="box-image-side" style="background-image: url('images/new/nandi.jpg');">
+                        <div class="box-red-overlay">
+                            <img src="images/new/logo.svg" alt="Temple Seal" style="width: 100px; margin-bottom: 20px; filter: brightness(0) invert(1);">
+                            <h3>Commitment to Sanctity & Service</h3>
+                            <p>Preserving the ancient traditions while embracing a sustainable future for the sacred Chamundi Hill.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Content side (now on left because of row-reverse) -->
+                <div class="col-lg-6">
+                    <div class="msg-content-side">
+                        <div class="quote-icon-v2">“</div>
+                        <h5 class="text-grad-primary fw-bold text-uppercase mb-2">CEO's Desk</h5>
+                        <h2>Office of the <br>Executive Officer</h2>
+                        <p class="msg-quote-text">
+                            "The Sri Chamundeshwari Development Authority is devoted to preserving the sanctity and heritage of this holy shrine while providing the best facilities for our pilgrims. We urge all devotees to maintain the hills as a 'No Plastic Zone'."
+                        </p>
+                        
+                        <div class="chairman-footer-v2">
+                            <div class="chairman-info-v2">
+                                <div class="name">Executive Officer, KAS</div>
+                                <div class="title">Chamundeshwari Development Authority</div>
+                            </div>
+                            <div class="chairman-avatar-v2" style="background: #f8f9fa; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user-tie fa-2x text-muted"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Group of Temples Map Section -->
+    <section class="map-section-wrap section-padding">
+        <div class="container mb-5">
+            <div class="text-center">
+                <h5 class="text-grad-primary fw-bold text-uppercase tracking-wide mb-2">Divine Geography</h5>
+                <h2 class="divine-font fw-bold fs-1">Sacred Enclave: Group of Temples</h2>
+                <p class="text-muted">Explore the 19 historic temples managed by the Sri Chamundeshwari Development Authority.</p>
+            </div>
+        </div>
+
+        <!-- Full Width Immersive Map Wrapper (Outside Container) -->
+        <div class="map-immersive-wrapper">
+            <!-- Main Map Container -->
+            <div class="map-container-stylized full-width-map" id="map-interactive-container">
+                    <!-- Leaflet Map handles background and markers -->
+                    <div id="divine-map" style="width: 100%; height: 100%;"></div>
+                    
+                    <!-- Temple List Overlay (Hovering over map) -->
+                    <div class="temple-list-overlay">
+                        <div class="temple-list-slider-wrap">
+                            <div class="temple-item-card" data-category="palace">
+                                <img src="https://chamundeshwaritemple.in/images/temples.jpg" class="temple-img" alt="Temple">
+                                <div class="temple-info">
+                                    <h5>Vinayaka Temple (Western Gate)</h5>
+                                    <p>Ancient Ganesha shrine situated at the historic western entrance of Mysore Palace.</p>
+                                </div>
+                            </div>
+                            <div class="temple-item-card" data-category="palace">
+                                <img src="https://chamundeshwaritemple.in/images/temples1.jpg" class="temple-img" alt="Temple">
+                                <div class="temple-info">
+                                    <h5>Kodi Someshwaraswami</h5>
+                                    <p>Dedicated to Lord Shiva, located near the Kodi tank of the Palace Fort.</p>
+                                </div>
+                            </div>
+                            <div class="temple-item-card" data-category="palace">
+                                <img src="https://chamundeshwaritemple.in/images/Kille%20Venkataramana.jpg" class="temple-img" alt="Temple">
+                                <div class="temple-info">
+                                    <h5>Kille Venkataramana Swami</h5>
+                                    <p>A majestic temple within the fort walls, a symbol of royal devotion.</p>
+                                </div>
+                            </div>
+                            <div class="temple-item-card" data-category="palace">
+                                <img src="https://chamundeshwaritemple.in/images/buvaneshwari%20temple%20(2).jpg" class="temple-img" alt="Temple">
+                                <div class="temple-info">
+                                    <h5>Sri Bhuvaneshwari Temple</h5>
+                                    <p>The patron goddess of Karnataka, housed in a beautiful shrine within the Palace.</p>
+                                </div>
+                            </div>
+                            <div class="temple-item-card" data-category="palace">
+                                <img src="https://chamundeshwaritemple.in/images/gayathri%20temple%20(2).jpg" class="temple-img" alt="Temple">
+                                <div class="temple-info">
+                                    <h5>Sri Gayatri Temple</h5>
+                                    <p>Built by Maharaja Jayachamarajendra Wadiyar, known for its exquisite architecture.</p>
+                                </div>
+                            </div>
+                            <div class="temple-item-card" data-category="palace">
+                                <img src="https://chamundeshwaritemple.in/images/laksmiramana%20temple.jpg" class="temple-img" alt="Temple">
+                                <div class="temple-info">
+                                    <h5>Sri Lakshmiramana Swami</h5>
+                                    <p>One of the oldest temples in the fort, predating the current palace structure.</p>
+                                </div>
+                            </div>
+                            <div class="temple-item-card" data-category="foot">
+                                <img src="https://chamundeshwaritemple.in/images/sri%20jwalamukhi%20tripura%20sundaramma%20temple.jpg" class="temple-img" alt="Temple">
+                                <div class="temple-info">
+                                    <h5>Jwalamukhi Tripurasundari</h5>
+                                    <p>The divine sister of Chamundeshwari, located at the scenic foot of the hills.</p>
+                                </div>
+                            </div>
+                            <div class="temple-item-card" data-category="hill">
+                                <img src="https://images.unsplash.com/photo-1542385151-efd9000785a0?q=80&w=2574&auto=format&fit=crop" class="temple-img" alt="Temple">
+                                <div class="temple-info">
+                                    <h5>Sri Chamundeshwari Temple</h5>
+                                    <p>The crown jewel atop the hill, where the Goddess resides as the protectress of Mysuru.</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-3 mb-3">
+                                <button class="btn btn-sm btn-outline-danger px-4 rounded-pill bg-white">View All 19 Temples</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Floating Sidebar - Left (Contact) -->
+    <div class="floating-sidebar-wrap left-sidebar">
+        <div class="sidebar-badge">
+            <span>REACH OUT TO US</span>
+        </div>
+        <div class="sidebar-buttons">
+            <a href="tel:0821-2590027" class="sidebar-btn call-btn" title="Call Us">
+                <i class="fas fa-phone-alt"></i>
+            </a>
+            <a href="mailto:eochamunditemple@gmail.com" class="sidebar-btn mail-btn" title="Email Us">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="https://wa.me/9108212590027" class="sidebar-btn whatsapp-btn" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Floating Sidebar - Right (Social) -->
+    <div class="floating-sidebar-wrap right-sidebar">
+        <div class="sidebar-badge">
+            <span>CONNECT WITH US</span>
+        </div>
+        <div class="sidebar-buttons">
+            <a href="#" class="sidebar-btn linkedin-btn" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="sidebar-btn facebook-btn" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="sidebar-btn instagram-btn" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="sidebar-btn twitter-btn" title="X (Twitter)">
+                <i class="fab fa-x-twitter"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container position-relative z-index-1">
+            <div class="row g-5">
+                <div class="col-lg-4 pe-lg-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="images/new/logo.svg" width="55" height="55" class="me-3" alt="Logo">
+                        <h4 class="mb-0 divine-font text-white fw-bold">Sri Chamundeshwari <br><span class="text-grad-primary fs-5">Temple</span></h4>
+                    </div>
+                    <p class="lh-lg mb-4">
+                        Situated atop the Chamundi Hills, the magnificent shrine of Goddess Chamundeshwari is a beacon of faith, power, and rich cultural heritage.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white fs-4"><i class="fab fa-facebook-circle"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-icon-list">
+                        <li><i class="fas fa-chevron-right me-3 fs-6"></i> <a href="#">About Temple</a></li>
+                        <li><i class="fas fa-chevron-right me-3 fs-6"></i> <a href="#">History & Legacy</a></li>
+                        <li><i class="fas fa-chevron-right me-3 fs-6"></i> <a href="#">Pooja Details</a></li>
+                        <li><i class="fas fa-chevron-right me-3 fs-6"></i> <a href="#">Photo Gallery</a></li>
+                        <li><i class="fas fa-chevron-right me-3 fs-6"></i> <a href="#">Trust Policies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-4">
+                    <h5>Facilities</h5>
+                    <ul class="footer-icon-list">
+                        <li><i class="fas fa-chevron-right me-3 fs-6"></i> <a href="#">Dasoha (Annadanam)</a></li>
+                        <li><i class="fas fa-chevron-right me-3 fs-6"></i> <a href="#">Devotee Guest House</a></li>
+                        <li><i class="fas fa-chevron-right me-3 fs-6"></i> <a href="#">Primary Health Care</a></li>
+                        <li><i class="fas fa-chevron-right me-3 fs-6"></i> <a href="#">Online ITMS Booking</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-4">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-3 mt-3">
+                        <li class="d-flex align-items-start">
+                            <i class="fas fa-map-marker-alt me-3 mt-1 fs-5 text-grad-primary"></i> 
+                            <span>Sri Chamundeshwari Development Authority, Chamundi Hill, Mysuru - 570010</span>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <i class="fas fa-phone-alt me-3 fs-5 text-grad-primary"></i> 
+                            <span>0821-2590027 / 2590127</span>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <i class="fas fa-envelope me-3 fs-5 text-grad-primary"></i> 
+                            <span>eochamunditemple@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-top border-secondary border-opacity-25 mt-5 pt-4 text-center pb-2 small">
+                <span class="d-block mb-1">&copy; <span id="current-year"></span> Sri Chamundeshwari Temple. All rights reserved.</span>
+                <span class="opacity-75">Maintained by Sri Chamundeshwari Development Authority, Govt. of Karnataka.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div class="modal fade modal-video-overlay" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-body p-0">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/0k57_j8q_-w?autoplay=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Dynamic Header & Time script -->
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.getElementById('current-time');
+            const dateElement = document.getElementById('current-date');
+            
+            if(timeElement) timeElement.innerText = now.toLocaleTimeString('en-US');
+            if(dateElement) dateElement.innerText = now.toLocaleDateString('en-GB');
+            
+            const yearElement = document.getElementById('current-year');
+            if(yearElement) yearElement.innerText = now.getFullYear();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.header-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Map Interactions with Leaflet
+        document.addEventListener('DOMContentLoaded', function() {          
+            // Initialize Map (Centered on Chamundi Hills)
+            const map = L.map('divine-map', {
+                scrollWheelZoom: false, // Prevents accidental zoom while scrolling page
+                zoomControl: false // We'll add it in a better position or keep it clean
+            }).setView([12.2743, 76.6782], 14);
+
+            // Re-enable scroll zoom on click
+            map.on('focus', function() { map.scrollWheelZoom.enable(); });
+            map.on('blur', function() { map.scrollWheelZoom.disable(); });
+
+            // Add Premium Muted Tiles
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Custom Marker Logic
+            const markerData = [
+                {
+                    id: 'hill',
+                    pos: [12.2743, 76.6782],
+                    name: 'Chamundeshwari Hill Precinct',
+                    query: 'Chamundeshwari+Temple+Mysuru',
+                    icon: 'fa-om'
+                },
+                {
+                    id: 'palace',
+                    pos: [12.3051, 76.6551],
+                    name: 'Mysuru Palace Group',
+                    query: 'Mysore+Palace',
+                    icon: 'fa-gopuram'
+                },
+                {
+                    id: 'city',
+                    pos: [12.3106, 76.6530],
+                    name: 'City Heritage Shrines',
+                    query: 'Heritage+Shrines+Mysuru',
+                    icon: 'fa-map-marker-alt'
+                },
+                {
+                    id: 'foot',
+                    pos: [12.2530, 76.6820],
+                    name: 'Jwalamukhi (Uttanahalli)',
+                    query: 'Jwalamukhi+Tripurasundari+Temple+Uttanahalli',
+                    icon: 'fa-om'
+                }
+            ];
+
+            const activeMarkers = {};
+
+            markerData.forEach(data => {
+                const customIcon = L.divIcon({
+                    className: 'map-marker-leaflet-wrapper',
+                    html: `
+                        <div class="map-marker" data-temple="${data.id}">
+                            <div class="marker-inner"><i class="fas ${data.icon}"></i></div>
+                            <div class="marker-label">
+                                <span class="d-block mb-1">${data.name}</span>
+                                <a href="https://www.google.com/maps/search/?api=1&query=${data.query}" target="_blank" class="nav-trigger-btn">
+                                    <i class="fas fa-location-arrow me-1"></i> Navigate
+                                </a>
+                            </div>
+                        </div>
+                    `,
+                    iconSize: [45, 45],
+                    iconAnchor: [22, 45]
+                });
+
+                const marker = L.marker(data.pos, { icon: customIcon }).addTo(map);
+                activeMarkers[data.id] = marker;
+
+                // Handle Marker Clicks
+                marker.on('click', function(e) {
+                    // Toggle active class on the div inside
+                    const markerDiv = this.getElement().querySelector('.map-marker');
+                    const isActive = markerDiv.classList.contains('active');
+                    
+                    // Close all
+                    document.querySelectorAll('.map-marker').forEach(m => m.classList.remove('active'));
+                    
+                    if(!isActive) markerDiv.classList.add('active');
+                    
+                    L.DomEvent.stopPropagation(e);
+                });
+            });
+
+            // Sidebar List Interaction
+            const templeCards = document.querySelectorAll('.temple-item-card');
+            templeCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const id = this.getAttribute('data-category');
+                    if(activeMarkers[id]) {
+                        const el = activeMarkers[id].getElement().querySelector('.map-marker');
+                        el.classList.add('active');
+                        // Optional: Smooth pan to marker
+                        // map.panTo(activeMarkers[id].getLatLng());
+                    }
+                });
+                card.addEventListener('mouseleave', function() {
+                    const id = this.getAttribute('data-category');
+                    if(activeMarkers[id]) {
+                        const el = activeMarkers[id].getElement().querySelector('.map-marker');
+                        el.classList.remove('active');
+                    }
+                });
+            });
+
+            // Close all labels when clicking map
+            map.on('click', function() {
+                document.querySelectorAll('.map-marker').forEach(m => m.classList.remove('active'));
+            });
+        });
+    </script>
+</body>
+</html>

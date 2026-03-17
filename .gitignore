@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+node_modules/
+.vscode/
+.idea/
+php_errors.log
+MAMP/
+Thumbs.db
